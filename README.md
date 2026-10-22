@@ -110,7 +110,7 @@ Vendored in `skills/`, installed from these sources:
 
 - **`JuliusBrussee/caveman`** — `caveman`, `caveman-commit`, `caveman-compress`, `caveman-help`, `caveman-review`, `caveman-stats`, `cavecrew`, `megacave`, `ultracave`.
 - **`mattpocock/skills`** — `code-review`, `codebase-design`, `grilling`, `grill-me`, `grill-with-docs`, `tdd`, `diagnosing-bugs`, `to-spec`, `implement-spec`, `triage`, `research`, `handoff`, `improve-codebase-architecture`, `writing-for-agents`.
-- **`pbakaus/impeccable`** — vendored frontend design and audit skill, local copy v4.0.4 (upstream is ahead at v4.3.1).
+- **`pbakaus/impeccable`** — vendored frontend design and audit skill, v4.7.0, synced to upstream tag `skill-v4.7.0`.
 
 All 24 are recorded in `skills-lock.json`. Entries carrying a `ref` pin the upstream
 commit and hash the upstream `SKILL.md`; the other 12 predate that convention and
