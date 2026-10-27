@@ -1,195 +1,237 @@
 {
-	"$schema": "https://opencode.ai/config.json",
-	"providers": {
-		"9router": {
-			"package": "aisdk:@ai-sdk/openai-compatible",
-			"settings": {
-				"baseURL": "{file:~/.secrets/ninerouter-base-url}",
-				"apiKey": "{file:~/.secrets/ninerouter-key}"
-			},
-			"models": {
-				"ds/deepseek-flash": {
-					"limit": {
-						"context": 1048576,
-						"output": 393216
-					}
-				},
-				"cc/claude-fable-5": {
-					"name": "cc/claude-fable-5",
-					"limit": {
-						"context": 1000000,
-						"output": 128000
-					},
-					"capabilities": {
-						"tools": true,
-						"input": ["text", "image"],
-						"output": ["text"]
-					},
-					"variants": [
-						{
-							"id": "low",
-							"settings": {
-								"reasoningEffort": "low"
-							}
-						},
-						{
-							"id": "medium",
-							"settings": {
-								"reasoningEffort": "medium"
-							}
-						},
-						{
-							"id": "high",
-							"settings": {
-								"reasoningEffort": "high"
-							}
-						},
-						{
-							"id": "max",
-							"settings": {
-								"reasoningEffort": "max"
-							}
-						}
-					]
-				},
-				"cc/claude-opus-4-8": {
-					"name": "cc/claude-opus-4-8",
-					"limit": {
-						"context": 1000000,
-						"output": 128000
-					},
-					"capabilities": {
-						"tools": true,
-						"input": ["text", "image"],
-						"output": ["text"]
-					},
-					"variants": [
-						{
-							"id": "low",
-							"settings": {
-								"reasoningEffort": "low"
-							}
-						},
-						{
-							"id": "medium",
-							"settings": {
-								"reasoningEffort": "medium"
-							}
-						},
-						{
-							"id": "high",
-							"settings": {
-								"reasoningEffort": "high"
-							}
-						},
-						{
-							"id": "xhigh",
-							"settings": {
-								"reasoningEffort": "xhigh"
-							}
-						},
-						{
-							"id": "max",
-							"settings": {
-								"reasoningEffort": "max"
-							}
-						}
-					]
-				}
-			}
-		}
-	},
-	"watcher": {
-		"ignore": [
-			"**/node_modules/**",
-			"**/.git/**",
-			"**/dist/**",
-			"**/build/**",
-			"**/target/**",
-			"**/.next/**"
-		]
-	},
-	"permissions": [
-		{
-			"action": "bash",
-			"resource": "rm -rf *",
-			"effect": "deny"
-		},
-		{
-			"action": "bash",
-			"resource": "git push --force*",
-			"effect": "deny"
-		},
-		{
-			"action": "bash",
-			"resource": "git reset --hard*",
-			"effect": "deny"
-		},
-		{
-			"action": "bash",
-			"resource": "curl * | sh*",
-			"effect": "deny"
-		},
-		{
-			"action": "read",
-			"resource": "**/.secrets/**",
-			"effect": "ask"
-		},
-		{
-			"action": "read",
-			"resource": "**/.env*",
-			"effect": "ask"
-		},
-		{
-			"action": "read",
-			"resource": "**/.env.example",
-			"effect": "allow"
-		}
-	],
-	"plugins": [
-		"./plugins/rtk.ts",
-		"@dietrichgebert/ponytail",
-		"./plugins/caveman",
-		"oh-my-opencode-slim"
-	],
-	"mcp": {
-		"servers": {
-			"playwright": {
-				"type": "local",
-				"command": ["npx", "-y", "@playwright/mcp@0.0.83", "--headless"]
-			},
-			"tavily": {
-				"type": "local",
-				"command": ["tavily-mcp"],
-				"environment": {
-					"TAVILY_API_KEY": "{file:~/.secrets/tavily-key}"
-				}
-			}
-		}
-	},
-	"lsp": true,
-	"formatter": {
-		"gofmt": {
-			"command": ["goimports", "-w", "$FILE"],
-			"extensions": [".go"]
-		},
-		"biome": {
-			"command": ["bunx", "@biomejs/biome", "check", "--write", "$FILE"],
-			"extensions": [".ts", ".tsx", ".js", ".jsx", ".json", ".jsonc", ".css"]
-		}
-	},
-	"agents": {
-		"explore": {
-			"disabled": true
-		},
-		"general": {
-			"disabled": true
-		}
-	},
-	"compaction": {
-		"auto": true,
-		"keep": {
-			"tokens": 15000
-		}
-	}
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "9router": {
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "{file:~/.secrets/ninerouter-base-url}",
+        "apiKey": "{file:~/.secrets/ninerouter-key}"
+      },
+      "models": {
+        "cx/gpt-5.6-luna": {},
+        "ds/deepseek-flash": {
+          "limit": {
+            "context": 1048576,
+            "output": 393216
+          }
+        },
+        "cc/claude-fable-5": {
+          "name": "cc/claude-fable-5",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            },
+            {
+              "id": "max",
+              "settings": {
+                "reasoningEffort": "max"
+              }
+            }
+          ]
+        },
+        "cc/claude-opus-5-5": {
+          "name": "cc/claude-opus-5-5",
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "settings": {
+                "reasoningEffort": "max"
+              }
+            }
+          ]
+        },
+        "cc/claude-opus-4-8": {
+          "name": "cc/claude-opus-4-8",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "capabilities": {
+            "tools": true,
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              }
+            },
+            {
+              "id": "max",
+              "settings": {
+                "reasoningEffort": "max"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "watcher": {
+    "ignore": [
+      "**/node_modules/**",
+      "**/.git/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/target/**",
+      "**/.next/**"
+    ]
+  },
+  "permissions": [
+    {
+      "action": "bash",
+      "resource": "rm -rf *",
+      "effect": "deny"
+    },
+    {
+      "action": "bash",
+      "resource": "git push --force*",
+      "effect": "deny"
+    },
+    {
+      "action": "bash",
+      "resource": "git reset --hard*",
+      "effect": "deny"
+    },
+    {
+      "action": "bash",
+      "resource": "curl * | sh*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.secrets/**",
+      "effect": "ask"
+    },
+    {
+      "action": "read",
+      "resource": "**/.env*",
+      "effect": "ask"
+    },
+    {
+      "action": "read",
+      "resource": "**/.env.example",
+      "effect": "allow"
+    }
+  ],
+  "plugins": [
+    "./plugins/rtk.ts",
+    "@dietrichgebert/ponytail",
+    "./plugins/caveman",
+    "oh-my-opencode-slim",
+    "@openviking/opencode-plugin"
+  ],
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": ["npx", "-y", "@playwright/mcp@0.0.83", "--headless"]
+      },
+      "tavily": {
+        "type": "local",
+        "command": ["tavily-mcp"],
+        "environment": {
+          "TAVILY_API_KEY": "{file:~/.secrets/tavily-key}"
+        }
+      }
+    }
+  },
+  "lsp": true,
+  "formatter": {
+    "gofmt": {
+      "command": ["goimports", "-w", "$FILE"],
+      "extensions": [".go"]
+    },
+    "biome": {
+      "command": ["bunx", "@biomejs/biome", "check", "--write", "$FILE"],
+      "extensions": [".ts", ".tsx", ".js", ".jsx", ".json", ".jsonc", ".css"]
+    }
+  },
+  "agents": {
+    "explore": {
+      "disabled": true
+    },
+    "general": {
+      "disabled": true
+    }
+  },
+  "compaction": {
+    "auto": true,
+    "keep": {
+      "tokens": 15000
+    }
+  }
 }

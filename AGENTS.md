@@ -21,3 +21,11 @@ Boundaries: code, comments, commits, PRs, docs written normal; existing comments
 Floor: code, commands, paths, numbers and error strings verbatim; never drop not/never/no/only.
 <!-- caveman-end -->
 
+<!-- ## OpenViking indexing -->
+<!---->
+<!-- `openviking_add_resource` accepts a remote URL or one local file. It rejects local directories: "HTTP server only accepts remote resource URLs or temp-uploaded files". -->
+<!---->
+<!-- - "Index this project" → run `git remote get-url origin` first, then pass that URL. -->
+<!-- - No origin remote → say so, and offer a private repo URL or indexing single files. -->
+<!-- - Never pass a directory path to `openviking_add_resource`. -->
+<!---->
