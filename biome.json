@@ -1,7 +1,14 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.2/schema.json",
   "files": {
-    "includes": ["**/*.json", "**/*.jsonc", "!**/node_modules", "!**/skills", "!**/plugins"]
+    "includes": [
+      "**/*.json",
+      "**/*.jsonc",
+      "!**/node_modules",
+      "!**/skills",
+      "!**/plugins",
+      "!**/openviking"
+    ]
   },
   "formatter": {
     "enabled": true,
