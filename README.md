@@ -16,8 +16,9 @@ One person's daily driver, on Linux, tuned over time. The opinions are the point
   Classical Chinese. `AGENTS.md` enforces it; `plugins/caveman` tracks it.
 - **Coding rule.** Ponytail at full level. Smallest change that fully solves the
   task; no abstraction nobody asked for; name what got skipped.
-- **Tabs, width 100.** `biome.json` is not up for debate. The theme is `orng`,
-  because orange is the right answer.
+- **Two spaces, width 100.** `biome.json` is not up for debate. The theme is
+  `orng`, because orange is the right answer.
+- **No tab strip.** One session at a time; `cli.json` sets `tabs.mode: "off"`.
 - **Presets named for moods.** `main` when Opus should drive, `mocin` for a cheap
   all-`deepseek-flash` fleet, `gretong` when only free models are allowed.
 - **Cost is a preset, not a per-agent pin.** `mocin` and `gretong` keep the whole
@@ -33,7 +34,7 @@ is the argument.
 | Path | Purpose |
 | --- | --- |
 | `opencode.json` | Main config: providers and models, MCP servers, plugins, permissions, formatters, disabled agents, compaction |
-| `cli.json` | TUI settings: theme, sidebar, diffs, animations |
+| `cli.json` | TUI settings: theme, sidebar, tabs (off), thinking visibility, verbosity, diffs, animations |
 | `oh-my-opencode-slim.json` | Agent presets for the `oh-my-opencode-slim` plugin, plus which preset is active |
 | `oh-my-opencode-slim/` | Prompt append files the plugin merges into the orchestrator and explorer agents |
 | `agents/` | Local agent prompts (`cavecrew-builder`, `cavecrew-investigator`, `cavecrew-reviewer`) |
@@ -61,8 +62,10 @@ Its endpoint and API key are read from files:
 | Model | Context / output | Variants |
 | --- | --- | --- |
 | `9router/ds/deepseek-flash` | 1,048,576 / 393,216 | none |
+| `9router/cc/claude-opus-5-5` | not declared | `low`, `medium`, `high`, `xhigh`, `max` |
 | `9router/cc/claude-opus-4-8` | 1,000,000 / 128,000 | `low`, `medium`, `high`, `xhigh`, `max` |
 | `9router/cc/claude-fable-5` | 1,000,000 / 128,000 | `low`, `medium`, `high`, `max` |
+| `9router/cx/gpt-5.6-luna` | not declared | none |
 
 Internal agents `title`, `summary` and `compaction` carry no model pins, so they
 follow the active preset's orchestrator — free under `mocin`/`gretong`, paid under
@@ -75,9 +78,9 @@ selects the active one.
 
 | Preset | orchestrator | oracle | explorer | designer | fixer |
 | --- | --- | --- | --- | --- | --- |
-| `main` | `cc/claude-opus-4-8` (`high`) | `cc/claude-opus-4-8` (`max`) | `opencode/deepseek-v4.1-flash-free` | `ds/deepseek-flash` | `ds/deepseek-flash` |
-| `mocin` *(active)* | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` |
-| `gretong` | `opencode/deepseek-v4.1-flash-free` | `opencode/nemotron-3-ultra-free` | `opencode/nemotron-3.5-lightning-free` | `opencode/glm-5.3-flash-free` | `opencode/deepseek-v4.1-flash-free` |
+| `main` | `cc/claude-opus-5-5` (`high`) | `cc/claude-opus-4-8` (`max`) | `opencode/deepseek-v4.1-flash-free` | `ds/deepseek-flash` | `ds/deepseek-flash` |
+| `mocin` | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` |
+| `gretong` *(active)* | `opencode/deepseek-v4.1-flash-free` | `opencode/nemotron-3-ultra-free` | `opencode/nemotron-3.5-lightning-free` | `opencode/glm-5.3-flash-free` | `opencode/deepseek-v4.1-flash-free` |
 
 Model ids outside `9router/` come from the `opencode` provider and are free.
 Switch presets by editing `"preset"` and reloading OpenCode.
@@ -191,8 +194,9 @@ Restart OpenCode after changing plugin entries, MCP servers or preset files.
 
 ## Repo hygiene
 
-`.gitignore` covers `node_modules/`, `service.json`, `*.bak`, `.caveman-*` and
-`.ponytail-*`.
+`.gitignore` covers `node_modules/`, `service.json`, `*.bak`, `.caveman-*`,
+`.ponytail-*` and `openviking/` (the OpenViking plugin's runtime log and session
+state, regenerated on start).
 
 History has been scanned for credential material: no API keys, tokens, private
 keys, JWTs, `.env` files or proxy addresses appear in any commit.
