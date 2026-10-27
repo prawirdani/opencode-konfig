@@ -191,8 +191,7 @@
     "./plugins/rtk.ts",
     "@dietrichgebert/ponytail",
     "./plugins/caveman",
-    "oh-my-opencode-slim",
-    "@openviking/opencode-plugin"
+    "oh-my-opencode-slim"
   ],
   "mcp": {
     "servers": {
