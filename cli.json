@@ -10,7 +10,7 @@
   "session": {
     "sidebar": "auto",
     "scrollbar": false,
-    "thinking": "show",
+    "thinking": "hide",
     "image_preview": false,
     "verbosity": "high",
     "grouping": "auto"

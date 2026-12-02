@@ -1,28 +1,41 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
-  "preset": "gretong",
+  "preset": "main",
   "presets": {
     "main": {
       "orchestrator": {
         "model": "9router/cc/claude-opus-5-5",
         "variant": "high",
-        "skills": ["*"],
-        "mcps": ["*", "!context7"]
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*",
+          "!context7"
+        ]
       },
       "oracle": {
-        "model": "9router/cc/claude-opus-4-8",
-        "variant": "max",
-        "skills": ["simplify"],
+        "model": "9router/cc/claude-fable-5-1",
+        "variant": "high",
+        "skills": [
+          "simplify"
+        ],
         "mcps": []
       },
       "explorer": {
-        "model": "opencode/deepseek-v4.1-flash-free",
+        "model": "9router/ds/deepseek-flash",
         "skills": [],
-        "mcps": ["context7", "gh_grep", "tavily"]
+        "mcps": [
+          "context7",
+          "gh_grep",
+          "tavily"
+        ]
       },
       "designer": {
         "model": "9router/ds/deepseek-flash",
-        "skills": ["impeccable"],
+        "skills": [
+          "impeccable"
+        ],
         "mcps": []
       },
       "fixer": {
@@ -34,22 +47,35 @@
     "mocin": {
       "orchestrator": {
         "model": "9router/ds/deepseek-flash",
-        "skills": ["*"],
-        "mcps": ["*", "!context7"]
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*",
+          "!context7"
+        ]
       },
       "oracle": {
         "model": "9router/ds/deepseek-flash",
-        "skills": ["simplify"],
+        "skills": [
+          "simplify"
+        ],
         "mcps": []
       },
       "explorer": {
         "model": "9router/ds/deepseek-flash",
         "skills": [],
-        "mcps": ["context7", "gh_grep", "tavily"]
+        "mcps": [
+          "context7",
+          "gh_grep",
+          "tavily"
+        ]
       },
       "designer": {
         "model": "9router/ds/deepseek-flash",
-        "skills": ["impeccable"],
+        "skills": [
+          "impeccable"
+        ],
         "mcps": []
       },
       "fixer": {
@@ -61,22 +87,35 @@
     "gretong": {
       "orchestrator": {
         "model": "opencode/deepseek-v4.1-flash-free",
-        "skills": ["*"],
-        "mcps": ["*", "!context7"]
+        "skills": [
+          "*"
+        ],
+        "mcps": [
+          "*",
+          "!context7"
+        ]
       },
       "oracle": {
         "model": "opencode/nemotron-3-ultra-free",
-        "skills": ["simplify"],
+        "skills": [
+          "simplify"
+        ],
         "mcps": []
       },
       "explorer": {
         "model": "opencode/nemotron-3.5-lightning-free",
         "skills": [],
-        "mcps": ["context7", "gh_grep", "tavily"]
+        "mcps": [
+          "context7",
+          "gh_grep",
+          "tavily"
+        ]
       },
       "designer": {
         "model": "opencode/glm-5.3-flash-free",
-        "skills": ["impeccable"],
+        "skills": [
+          "impeccable"
+        ],
         "mcps": []
       },
       "fixer": {

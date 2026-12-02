@@ -9,14 +9,17 @@
       },
       "models": {
         "cx/gpt-5.6-luna": {},
+        "kenari/deepseek-v4-1-flash": {},
         "ds/deepseek-flash": {
           "limit": {
             "context": 1048576,
             "output": 393216
           }
         },
-        "cc/claude-fable-5": {
-          "name": "cc/claude-fable-5",
+        "ag/gemini-4-neon-high": {},
+        "ag/claude-opus-5-5": {},
+        "cc/claude-fable-5-1": {
+          "name": "cc/claude-fable-5-1",
           "limit": {
             "context": 1000000,
             "output": 128000
@@ -55,6 +58,10 @@
         },
         "cc/claude-opus-5-5": {
           "name": "cc/claude-opus-5-5",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
           "capabilities": {
             "tools": true,
             "input": ["text", "image"],
