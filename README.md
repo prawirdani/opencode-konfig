@@ -62,10 +62,15 @@ Its endpoint and API key are read from files:
 | Model | Context / output | Variants |
 | --- | --- | --- |
 | `9router/ds/deepseek-flash` | 1,048,576 / 393,216 | none |
-| `9router/cc/claude-opus-5-5` | not declared | `low`, `medium`, `high`, `xhigh`, `max` |
+| `9router/cc/claude-opus-5-5` | 1,000,000 / 128,000 | `low`, `medium`, `high`, `xhigh`, `max` |
 | `9router/cc/claude-opus-4-8` | 1,000,000 / 128,000 | `low`, `medium`, `high`, `xhigh`, `max` |
-| `9router/cc/claude-fable-5` | 1,000,000 / 128,000 | `low`, `medium`, `high`, `max` |
+| `9router/cc/claude-fable-5-1` | 1,000,000 / 128,000 | `low`, `medium`, `high`, `max` |
 | `9router/cx/gpt-5.6-luna` | not declared | none |
+| `9router/kenari/deepseek-v4-1-flash` | not declared | none |
+| `9router/ag/gemini-4-neon-high` | not declared | none |
+| `9router/ag/claude-opus-5-5` | not declared | none |
+
+Models with "not declared" carry no explicit limits; the proxy decides.
 
 Internal agents `title`, `summary` and `compaction` carry no model pins, so they
 follow the active preset's orchestrator — free under `mocin`/`gretong`, paid under
@@ -78,9 +83,9 @@ selects the active one.
 
 | Preset | orchestrator | oracle | explorer | designer | fixer |
 | --- | --- | --- | --- | --- | --- |
-| `main` | `cc/claude-opus-5-5` (`high`) | `cc/claude-opus-4-8` (`max`) | `opencode/deepseek-v4.1-flash-free` | `ds/deepseek-flash` | `ds/deepseek-flash` |
+| `main` *(active)* | `cc/claude-opus-5-5` (`high`) | `cc/claude-fable-5-1` (`high`) | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` |
 | `mocin` | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` |
-| `gretong` *(active)* | `opencode/deepseek-v4.1-flash-free` | `opencode/nemotron-3-ultra-free` | `opencode/nemotron-3.5-lightning-free` | `opencode/glm-5.3-flash-free` | `opencode/deepseek-v4.1-flash-free` |
+| `gretong` | `opencode/deepseek-v4.1-flash-free` | `opencode/nemotron-3-ultra-free` | `opencode/nemotron-3.5-lightning-free` | `opencode/glm-5.3-flash-free` | `opencode/deepseek-v4.1-flash-free` |
 
 Model ids outside `9router/` come from the `opencode` provider and are free.
 Switch presets by editing `"preset"` and reloading OpenCode.
@@ -156,28 +161,56 @@ Secrets, all mode `600`, none tracked:
 | `~/.secrets/ninerouter-key` | Proxy API key |
 | `~/.secrets/tavily-key` | Tavily API key (`tvly-…`) |
 
-## Setup
+## Installation
+
+Clone or copy the repo into OpenCode's config directory, then create the secrets
+and tools it references:
 
 ```bash
-# 1. Secret files (mode 600, never committed)
+# 1. Place the config at ~/.config/opencode
+git clone <repo-url> ~/.config/opencode
+cd ~/.config/opencode
+
+# 2. Secret files (mode 600, never committed)
 mkdir -p ~/.secrets && chmod 700 ~/.secrets
 printf '%s' 'https://your-proxy-host:port/v1' > ~/.secrets/ninerouter-base-url
 printf '%s' 'your-proxy-key'                 > ~/.secrets/ninerouter-key
 printf '%s' 'tvly-your-tavily-key'           > ~/.secrets/tavily-key
 chmod 600 ~/.secrets/*
 
-# 2. Global tools
+# 3. Global tools
 npm i -g tavily-mcp typescript-language-server typescript
 
-# 3. Playwright browsers for the MCP server
+# 4. Playwright browsers for the MCP server
 npx playwright install chromium
 
-# 4. Verify the config resolves (baseURL must not be empty)
+# 5. Verify the config resolves (baseURL must not be empty)
 opencode debug config | grep -A2 '"settings"'
 opencode debug agents            # shows the active preset's model per agent
 ```
 
-Restart OpenCode after changing plugin entries, MCP servers or preset files.
+Restart OpenCode after changing plugin entries, MCP servers or preset files. npm
+plugins are fetched into `~/.cache/opencode/packages` on first start, so the
+first launch needs network access.
+
+## Usage
+
+Start OpenCode from any project directory; the global config here applies
+unless a project supplies its own `opencode.json`.
+
+| Task | How |
+| --- | --- |
+| Switch preset | Set top-level `"preset"` in `oh-my-opencode-slim.json` (`main`, `mocin`, `gretong`), then reload |
+| Terse replies | Default on. `/caveman` on, "normal mode" off. `/caveman ultra`, `/megacave` for harder compression |
+| Check active models | `opencode debug agents` |
+| Commit work | `/commit` |
+| Open a PR | `/pr` |
+| Confirm `rtk` rewriting is live | `./scripts/rtk-check.sh` |
+| Inspect resolved config | `opencode debug config` |
+
+Agent presets route each role: the orchestrator plans and delegates, `oracle`
+gives strategic advice, `explorer` searches code and docs, `designer` owns UI,
+`fixer` implements. `explore` and `general` are disabled.
 
 ## Secrets policy
 
