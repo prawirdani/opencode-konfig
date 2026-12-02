@@ -168,7 +168,7 @@ and tools it references:
 
 ```bash
 # 1. Place the config at ~/.config/opencode
-git clone <repo-url> ~/.config/opencode
+git clone https://github.com/prawirdani/opencode-konfig.git ~/.config/opencode
 cd ~/.config/opencode
 
 # 2. Secret files (mode 600, never committed)
