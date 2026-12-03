@@ -83,7 +83,7 @@ selects the active one.
 
 | Preset | orchestrator | oracle | explorer | designer | fixer |
 | --- | --- | --- | --- | --- | --- |
-| `main` *(active)* | `cc/claude-opus-5-5` (`high`) | `cc/claude-fable-5-1` (`high`) | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` |
+| `main` *(active)* | `cc/claude-opus-5-5` (`high`) | `cc/claude-opus-5-5` (`high`) | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` |
 | `mocin` | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` | `ds/deepseek-flash` |
 | `gretong` | `opencode/deepseek-v4.1-flash-free` | `opencode/nemotron-3-ultra-free` | `opencode/nemotron-3.5-lightning-free` | `opencode/glm-5.3-flash-free` | `opencode/deepseek-v4.1-flash-free` |
 
