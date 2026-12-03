@@ -8,7 +8,7 @@
         "apiKey": "{file:~/.secrets/ninerouter-key}"
       },
       "models": {
-        "cx/gpt-5.6-luna": {},
+        "cx/gpt-6-luna": {},
         "kenari/deepseek-v4-1-flash": {},
         "ds/deepseek-flash": {
           "limit": {
